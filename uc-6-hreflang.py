@@ -309,7 +309,7 @@ if df is not None:
 
         st.markdown("")
 
-        tab1, tab2 = st.tabs(["All Suggestions", "✅ Mutual Top-1 Only"])
+        tab1, tab2 = st.tabs(["All Suggestions", "Mutual Top-1 Only"])
 
         with tab1:
             st.dataframe(

@@ -7,8 +7,8 @@ import json
 import ast
 
 st.set_page_config(
-    page_title="UC6 — Hreflang Mapping",
-    page_icon="🌍",
+    page_title="UC6 - Hreflang Mapping",
+    
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -93,7 +93,7 @@ code {
 
 # ── SIDEBAR ──────────────────────────────────────────────────────────────────
 with st.sidebar:
-    st.markdown("### ⚙️ Configuration")
+    st.markdown("### Configuration")
     st.markdown("---")
 
     st.markdown("**SOURCE LOCALE**")
@@ -171,11 +171,10 @@ def topk_indices(sim_row, k):
     return idx[np.argsort(-sim_row[idx])]
 
 # ── MAIN ─────────────────────────────────────────────────────────────────────
-st.markdown("# 🌍 Hreflang Mapping")
-st.markdown("Matches pages across locales using semantic similarity. Upload your SF embeddings export to get hreflang tag suggestions.")
+st.markdown("# Hreflang Mapping")
 st.markdown("---")
 
-section("01 — Upload File")
+section("01 - Upload File")
 st.markdown("**SF Embeddings Export** `required`")
 st.caption("Screaming Frog → Bulk Export → AI Tab → Export  |  CSV must have Locale, URL, and Embedding columns")
 emb_file = st.file_uploader("Drop embeddings file", type=["csv", "xlsx", "xls"], label_visibility="collapsed")
@@ -200,7 +199,7 @@ if df is not None:
     c4.info(f"Embedding: `{emb_col}`")
 
     # Parse vectors
-    section("02 — Run Matching")
+    section("02 - Run Matching")
 
     locales_found = sorted(df[locale_col].astype(str).unique())
     st.caption(f"Locales detected: {', '.join(locales_found)}")
@@ -293,7 +292,7 @@ if df is not None:
             ).reset_index(drop=True)
 
         # ── RESULTS ──────────────────────────────────────────────────────
-        section("03 — Results")
+        section("03 - Results")
 
         mutual_count = (out["mutual_top1"] == "TRUE").sum()
         total = len(out)
